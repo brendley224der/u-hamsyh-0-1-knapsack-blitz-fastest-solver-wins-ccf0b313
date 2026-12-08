@@ -180,8 +180,10 @@ def solve_all(data):
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    # The sandbox mounts the batch at /input and the answers at /output; the
+    # process driver passes the same directories through env vars instead.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = []
     try:
         names = [nm for nm in os.listdir(in_dir) if nm.endswith(".in")]

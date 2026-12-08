@@ -12,8 +12,10 @@ achievable total value within capacity `W`. No heuristics, no approximations
 
 The grader runs `main.py` once per test. It reads the batch from
 `/input/<id>.in` (the only file in `/input`) and writes one answer line per
-case to `/output/<id>.out`. When `/input` holds no `.in` file (local
-testing), it reads stdin and writes stdout instead.
+case to `/output/<id>.out`. Under the local process driver the same
+directories arrive through the `MAKEFUN_INPUT_DIR` / `MAKEFUN_OUTPUT_DIR`
+environment variables instead. When no input directory holds a `.in` file
+(local testing), it reads stdin and writes stdout instead.
 
 Input format: first line `T`, then per case a line with `N` and `W`,
 then `N` lines of `weight value`.
